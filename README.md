@@ -6,8 +6,8 @@
 </p>
 
 <p align="center">
-  <a href="http://srmcalc.vercel.app/">Live Demo</a> •
-  <a href="https://github.com/Sreeram2611/SRM-Academic-Calculator/releases">Releases</a>
+  <a href="http://srmcalc.vercel.app/">🚀 Live Demo</a> •
+  <a href="https://github.com/Sreeram2611/SRM-Academic-Calculator/releases">📦 Releases</a>
 </p>
 
 
