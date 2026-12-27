@@ -1,154 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N274ZVLL');</script>
-
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>SRM Academic Calculator</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="SRM Academic Calculator — GPA Calculator, CGPA Calculator with Target Planner, and Grade Predictor for 2021 Regulation students." />
+  <meta name="theme-color" content="#004aad" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="icon" href="favicon.ico" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="stylesheet" href="style.css" />
 </head>
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/site.webmanifest">
 <body>
-
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N274ZVLL"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
- 
-<div class="welcome-section">
-    <h1>SRM Academic Calculator</h1>
-  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<p><strong><span id="typed-text"></span></strong></p>
-
-  </div>
-
-  <div class="container">
-    <div class="tab-container">
-      <button class="tab active" onclick="openTab('gpa-calculator')">GPA Calculator</button>
-      <button class="tab" onclick="openTab('cgpa-calculator')">CGPA Calculator</button>
-      <button class="tab" onclick="openTab('grade-predictor')">Grade Predictor</button>
+  <!-- Version 1 Inspired Welcome Banner -->
+  <header class="welcome-section">
+    <div class="welcome-inner">
+      <div class="welcome-top-row">
+        <span class="reg-badge">2021 Regulation</span>
+        <button type="button" id="clear-all-btn" class="clear-session-btn" title="Clear all entries for a new student">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-14"/></svg>
+          <span>New Student</span>
+        </button>
+      </div>
+      <div class="welcome-brand">
+        <img src="srmlogo.jpg" alt="SRM Logo" class="welcome-logo" width="52" height="52" />
+        <div>
+          <h1>SRM Academic Calculator</h1>
+          <p class="welcome-tagline">Your easy and accurate academic tool</p>
+        </div>
+      </div>
     </div>
-    
+  </header>
 
-    <!-- GPA Calculator -->
- <div id="gpa-calculator" class="tab-content active">
-  <div class="card">
-    <h2>GPA Calculator</h2>
-    
-    
-    <form id="gpa-form">
-      <div class="form-group">
-        <label for="course">Select Course:</label>
-        <select id="course" required>
-          <option value="">-- Select Course --</option>
-          <option value="CSE">Computer Science Engineering (CSE)</option>
-          <option value="Cybersecurity">Cyber Security (CS)</option>        
-          <option value="AI-ML">Artificial Intelligence & Machine Learning (AI-ML)</option>
-          <option value="Big Data Analytics">Big Data Analytics</option>
-          <option value="IT">Information Technology (IT)</option>
-          <option value="ECE">Electronics & Communication Engineering (ECE)</option>
-          <option value="Biotechnology">Biotechnology</option>
-          <option value="EEE">Electrical & Electronics Engineering (EEE)</option>
-        </select>
-      </div>
-      
-      <div class="form-group">
-        <label id="semLabel" style="display:none;">Select Semester:</label>
-        <select id="semester" style="display:none;" required>
-          <option value="">-- Select Semester --</option>
-        </select>
-      </div>
-      
-      <table id="subjectsTable" style="display:none;">
-        <thead>
-          <tr>
-            <th>Subject Name</th>
-            <th>Credits</th>
-            <th>Grade</th>
-          </tr>
-        </thead>
-        <tbody id="subjectsBody"></tbody>
-      </table>
-      
-      <div class="buttons">
-        <button type="button" id="calcBtn" style="display:none;" class="btn btn-primary">Calculate GPA</button>
-      </div>
-      
-      <div class="result" id="result"></div>
-    </form>
-  </div>
-</div>
+  <main class="container">
+    <!-- Version 1 Pill Tabs -->
+    <nav class="tab-container" role="tablist" aria-label="Calculator Sections">
+      <button type="button" role="tab" class="tab active" id="tab-gpa" data-tab="gpa" aria-selected="true" aria-controls="gpa-calculator">
+        GPA Calculator
+      </button>
+      <button type="button" role="tab" class="tab" id="tab-cgpa" data-tab="cgpa" aria-selected="false" aria-controls="cgpa-calculator">
+        CGPA Calculator/Planner
+      </button>
+      <button type="button" role="tab" class="tab" id="tab-predictor" data-tab="predictor" aria-selected="false" aria-controls="grade-predictor">
+        Grade Predictor
+      </button>
+    </nav>
 
-    
-    <!-- Grade Predictor -->
-    <div id="grade-predictor" class="tab-content">
+    <!-- ==================== 1. GPA CALCULATOR ==================== -->
+    <section id="gpa-calculator" class="tab-content active" role="tabpanel" aria-labelledby="tab-gpa">
       <div class="card">
-        <h2>SRM Grade Predictor</h2>
+        <div class="card-header-row">
+          <h2>GPA Calculator</h2>
+          <div class="header-btn-group">
+            <button type="button" id="gpa-reset-grades-btn" class="btn btn-secondary btn-sm" disabled>Reset Grades</button>
+            <button type="button" id="gpa-clear-btn" class="btn btn-outline btn-sm">Clear</button>
+          </div>
+        </div>
 
-        <form>
-          <label for="internal">Internal Marks (out of 60):</label>
-          <input type="number" id="internal" min="0" max="60" placeholder="e.g. 45" class="course" />
-
-          <label for="target">Select Desired Grade:</label>
-          <select id="target" class="course">
-            <option value="91">O (91+)</option>
-            <option value="81">A+ (81+)</option>
-            <option value="71">A (71+)</option>
-            <option value="61">B+ (61+)</option>
-            <option value="56">B (56+)</option>
-            <option value="50">C (50+)</option>
-            <option value="40">P (40+)</option>
-          </select>
-
-          <div class="buttons">
-            <button type="button" onclick="calculateGrade()" class="btn btn-primary">Calculate Required Marks</button>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="gpa-course">Select Course / Department:</label>
+            <select id="gpa-course" class="field-control">
+              <option value="">-- Select Course --</option>
+              <option value="CSE">Computer Science Engineering (CSE)</option>
+              <option value="Cybersecurity">Cyber Security (CS)</option>
+              <option value="AI-ML">Artificial Intelligence &amp; Machine Learning (AI-ML)</option>
+              <option value="Big Data Analytics">Big Data Analytics</option>
+              <option value="IT">Information Technology (IT)</option>
+              <option value="ECE">Electronics &amp; Communication Engineering (ECE)</option>
+              <option value="Biotechnology">Biotechnology</option>
+              <option value="EEE">Electrical &amp; Electronics Engineering (EEE)</option>
+            </select>
           </div>
 
-          <div class="result" id="grade-result"></div>
-        </form>
-      </div>
-    </div>
-
-    <!-- CGPA Calculator -->
-    <div id="cgpa-calculator" class="tab-content">
-      <div class="card">
-        <h2>CGPA Calculator</h2>
-        
-        <form id="cgpa-form">
-          <div id="semesters-container"></div>
-          
-          <div class="buttons">
-            <button type="button" id="add-semester-btn" class="btn btn-secondary">+ Add Semester</button>
-            <button type="button" onclick="calculateCGPA()" class="btn btn-primary">Calculate CGPA</button>
+          <div class="form-group">
+            <label for="gpa-semester">Select Semester:</label>
+            <select id="gpa-semester" class="field-control" disabled>
+              <option value="">-- Select Course First --</option>
+            </select>
           </div>
-          
-          <div class="result" id="cgpa-result"></div>
-        </form>
+        </div>
+
+        <div id="gpa-empty-state" class="empty-hint">
+          Select a course and semester above to load subjects and credits.
+        </div>
+
+        <div id="gpa-table-wrap" class="table-wrap" hidden>
+          <table id="subjectsTable" class="subjects-table">
+            <thead>
+              <tr>
+                <th>Subject Name</th>
+                <th class="col-credits">Credits</th>
+                <th class="col-grade">Grade</th>
+              </tr>
+            </thead>
+            <tbody id="gpa-subjects-body"></tbody>
+          </table>
+        </div>
+
+        <div id="gpa-result" class="result-container" aria-live="polite" hidden>
+          <div class="result-badge-row">
+            <span class="result-eyebrow">GPA Result</span>
+            <span id="gpa-status-pill" class="status-pill">Ready</span>
+          </div>
+          <div id="gpa-score-main" class="gpa-value tabular-nums">--</div>
+          <p id="gpa-status-note" class="result-note">Select grades for your subjects above.</p>
+          <div class="result-summary-strip">
+            <div><span>Total Credits</span><strong id="gpa-credits-val" class="tabular-nums">0 / 0</strong></div>
+            <div><span>Total Grade Points</span><strong id="gpa-points-val" class="tabular-nums">0.00</strong></div>
+            <div><span>Subjects Graded</span><strong id="gpa-subjects-val" class="tabular-nums">0 / 0</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CGPA CALCULATOR & TARGET PLANNER ==================== -->
+    <section id="cgpa-calculator" class="tab-content" role="tabpanel" aria-labelledby="tab-cgpa" hidden>
+      <div class="card">
+        <div class="card-header-row">
+          <h2>CGPA Calculator</h2>
+          <button type="button" id="cgpa-reset-btn" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="cgpa-department">Select Department:</label>
+            <select id="cgpa-department" class="field-control">
+              <option value="CSE">Computer Science Engineering (CSE)</option>
+              <option value="Cybersecurity">Cyber Security (CS)</option>
+              <option value="AI-ML">Artificial Intelligence &amp; Machine Learning (AI-ML)</option>
+              <option value="Big Data Analytics">Big Data Analytics</option>
+              <option value="IT">Information Technology (IT)</option>
+              <option value="ECE">Electronics &amp; Communication Engineering (ECE)</option>
+              <option value="Biotechnology">Biotechnology</option>
+              <option value="EEE">Electrical &amp; Electronics Engineering (EEE)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cgpa-add-sem-select">Add Semester (1–8):</label>
+            <div class="add-sem-row">
+              <select id="cgpa-add-sem-select" class="field-control"></select>
+              <button type="button" id="cgpa-add-sem-btn" class="btn btn-secondary">+ Add Semester</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="cgpa-dept-notice" class="notice-banner" hidden></div>
+
+        <div id="cgpa-semesters-list" class="semesters-list"></div>
+
+        <div id="cgpa-empty-semesters" class="empty-hint" hidden>
+          No semesters added. Choose a semester above and click <strong>+ Add Semester</strong>.
+        </div>
+
+        <div id="cgpa-validation-alert" class="notice-banner notice-error" hidden></div>
+
+        <div class="result-container" aria-live="polite">
+          <div class="result-badge-row">
+            <span class="result-eyebrow">Cumulative CGPA</span>
+          </div>
+          <div id="cgpa-score-main" class="gpa-value tabular-nums">--</div>
+          <p id="cgpa-status-text" class="result-note">Enter at least one semester GPA above.</p>
+          <div class="result-summary-strip">
+            <div><span>Total Credits</span><strong id="cgpa-credits-val" class="tabular-nums">0</strong></div>
+            <div><span>Weighted Points</span><strong id="cgpa-points-val" class="tabular-nums">0.00</strong></div>
+            <div><span>Semesters Entered</span><strong id="cgpa-sem-count-val" class="tabular-nums">0 / 0</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Target CGPA Planner -->
+      <div class="card">
+        <div class="card-header-row">
+          <h2>Target CGPA Planner</h2>
+          <div class="header-btn-group">
+            <button type="button" id="planner-use-cgpa-btn" class="btn btn-secondary btn-sm">Use Current CGPA</button>
+            <button type="button" id="planner-reset-btn" class="btn btn-outline btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="planner-current-cgpa">Current CGPA (0–10):</label>
+            <input type="number" id="planner-current-cgpa" class="field-control tabular-nums" min="0" max="10" step="0.01" placeholder="e.g. 8.10" />
+          </div>
+          <div class="form-group">
+            <label for="planner-completed-credits">Completed Credits:</label>
+            <input type="number" id="planner-completed-credits" class="field-control tabular-nums" min="0" max="300" step="0.5" placeholder="e.g. 86" />
+          </div>
+          <div class="form-group">
+            <label for="planner-target-cgpa">Desired Final CGPA (0–10):</label>
+            <input type="number" id="planner-target-cgpa" class="field-control tabular-nums" min="0" max="10" step="0.01" placeholder="e.g. 8.50" />
+          </div>
+          <div class="form-group">
+            <div class="label-inline">
+              <label for="planner-remaining-credits">Remaining Semester Credits:</label>
+              <span id="planner-rem-hint" class="hint-tag">Auto</span>
+            </div>
+            <input type="number" id="planner-remaining-credits" class="field-control tabular-nums" min="0" max="300" step="0.5" placeholder="e.g. 82" />
+          </div>
+        </div>
+
+        <div id="planner-result" class="result-container" aria-live="polite">
+          <div class="result-badge-row">
+            <span class="result-eyebrow">Required Average GPA</span>
+          </div>
+          <div id="planner-required-gpa" class="gpa-value tabular-nums">--</div>
+          <p id="planner-feasibility-text" class="result-note">Enter your current and target CGPA above.</p>
+          <div class="result-summary-strip">
+            <div><span>Completed Credits</span><strong id="planner-stat-comp" class="tabular-nums">--</strong></div>
+            <div><span>Remaining Credits</span><strong id="planner-stat-rem" class="tabular-nums">--</strong></div>
+            <div><span>Total Credits</span><strong id="planner-stat-total" class="tabular-nums">--</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. GRADE PREDICTOR (V1 SIMPLE) ==================== -->
+    <section id="grade-predictor" class="tab-content" role="tabpanel" aria-labelledby="tab-predictor" hidden>
+      <div class="card">
+        <div class="card-header-row">
+          <h2>SRM Grade Predictor</h2>
+          <button type="button" id="predictor-reset-btn" class="btn btn-outline btn-sm">Reset</button>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="pred-internal">Internal Marks (out of 60):</label>
+            <input type="number" id="pred-internal" class="field-control tabular-nums" min="0" max="60" step="0.5" placeholder="e.g. 45" />
+          </div>
+
+          <div class="form-group">
+            <label for="pred-target">Select Desired Grade:</label>
+            <select id="pred-target" class="field-control">
+              <option value="91">O (91+)</option>
+              <option value="81">A+ (81+)</option>
+              <option value="71">A (71+)</option>
+              <option value="61">B+ (61+)</option>
+              <option value="56">B (56+)</option>
+              <option value="50">C (50+)</option>
+              <option value="40">P (40+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="grade-result" class="result-container simple-predictor-result" aria-live="polite">
+          <p class="pred-empty">Enter your internal marks (0–60) to see required exam marks.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Version 1 Inspired Blue Gradient Footer -->
+  <footer>
+    <div class="footer-content">
+      <a href="/v1/" class="version-switch">
+    Switch to Original Version 1 →
+      </a>
+      <p>&copy; 2026 SRM Academic Calculator</p>
+      <p>
+        Developed by
+        <strong><a href="https://sreerampalani.vercel.app/" target="_blank" rel="noopener noreferrer" class="developer-link">Sreeram Palani</a></strong>
+      </p>
+      <p>Made with &hearts; for Students</p>
+      <p class="disclaimer">Note: This is an unofficial tool created for student convenience and educational use only. (2021 Regulation)</p>
+    </div>
+  </footer>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-dialog">
+      <h3 id="confirm-modal-title">Start a New Student Session?</h3>
+      <p>This will clear all entered GPA grades, CGPA semesters, Target Planner values, and Grade Predictor inputs.</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel-btn" class="btn btn-outline btn-sm">Cancel</button>
+        <button type="button" id="modal-confirm-btn" class="btn btn-danger btn-sm">Clear All</button>
       </div>
     </div>
   </div>
 
-    <footer>
-      <div class="footer-content">
-        <p>© 2025 SRM Academic Calculator</p>
-        <p>Developed by 
-          <strong>
-            <a href="https://www.linkedin.com/in/sreeramsp/" target="_blank" class="developer-link">Sreeram Palani</a>
-          </strong>
-        </p>
-            <p>Made with ❤️ for Students</p>
-        <p class="disclaimer">Note: This is an unofficial tool created for student convenience and educational use only.(2021 Regulation)</p>
-      </div>
-    </footer>
-    
-    <script src=script.js></script>
+  <!-- Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="calculator-core.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-<body oncontextmenu="return false">
