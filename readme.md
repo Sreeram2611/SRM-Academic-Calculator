@@ -6,6 +6,13 @@
 </p>
 
 <p align="center">
+  <a href="http://srmcalc.vercel.app/">Live Demo</a> •
+  <a href="https://github.com/Sreeram2611/SRM-Academic-Calculator">GitHub Repository</a> •
+  <a href="https://github.com/Sreeram2611/SRM-Academic-Calculator/releases">Releases</a>
+</p>
+
+
+<p align="center">
   <img src="https://img.shields.io/badge/Version-2.0.0-blue?style=for-the-badge" alt="Version 2.0.0"/>
   <img src="https://img.shields.io/badge/Technology-HTML%20%7C%20CSS%20%7C%20JavaScript-orange?style=for-the-badge" alt="Technology"/>
   <img src="https://img.shields.io/badge/Deployment-Vercel-black?style=for-the-badge" alt="Vercel"/>
